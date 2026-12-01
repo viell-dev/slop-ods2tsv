@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.3
+
+Bundle tzdb 2026f in the Windows executable. Since 2026-11-01, 0.1.2 on Windows named default
+export directories one hour behind local time in Cuba, which stayed on UTC−4 instead of falling
+back to UTC−5. Linux builds read the system's time zone database, and the manifest's UTC
+`exported_at` was correct on both platforms.
+
+Update jiff to 1.0.3, zip to 9.8.2 and clap to 4.6.10. Opening a package now rejects a trailing
+multi-disk ZIP64 end record instead of falling back to an earlier one, closing a way a crafted
+package could be read differently from other ZIP readers. Third-party notices follow the new
+dependency graph. A verification scenario checks the default directory's local time and the UTC
+`exported_at`. Extraction, CLI options and help, manifest schema-1 meanings, toolchain and the
+portable ZIP file list are unchanged. Existing human usability and performance evidence remains
+representative; unsigned Windows device-policy limits still apply.
+[Release verification](https://github.com/viell-dev/slop-ods2tsv/issues/77).
+
 ## 0.1.2
 
 Preserve local documentation link checks across wrapped/escaped titles and blockquote
