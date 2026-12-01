@@ -38,7 +38,8 @@ WHITESPACE_WORKBOOK = (
     '<text:p>  shown </text:p></table:table-cell></table:table-row></table:table>'
 )
 # A POSIX TZ rule five hours 45 minutes east of UTC, without daylight saving time. It differs from
-# UTC and from runner or developer zones, so local and UTC times cannot be confused unnoticed.
+# UTC, which hosted CI runners use, so local and UTC times cannot be confused unnoticed there. On a
+# host already at UTC+05:45 (Nepal), an exporter that ignored TZ would also pass.
 EXPORT_TZ = "<+0545>-05:45"
 EXPORT_ZONE = dt.timezone(dt.timedelta(hours=5, minutes=45))
 # Covers whole-second names and coarse process clocks; far smaller than the zone offset.
